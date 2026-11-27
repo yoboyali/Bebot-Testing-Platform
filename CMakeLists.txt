@@ -8,6 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(raylib REQUIRED)
 
+
 add_executable(Bebot_Testing_Platform Src/main.cpp
         Src/GUI/LoadEnvirnoment.cpp
         Src/GUI/LoadEnvirnoment.h

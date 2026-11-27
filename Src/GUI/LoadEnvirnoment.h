@@ -6,6 +6,8 @@
 #define LOADENVIRNOMENT_H
 #include "raylib.h"
 #include "raymath.h"
+#include <cmath>
+#include <algorithm>
 
 class LoadEnvirnoment {
 
@@ -27,9 +29,19 @@ const int width = 1920;
 
 Camera3D camera = {0.0};
 Bebot bebot;
+
 void SetCameraPos();
 void LoadModels();
 void Draw_Model();
+void UpdateCamera();
+
+const float rotateSpeed = 0.005f;
+const float zoomSpeed = 1.0f;
+const float maxPitch = 89.0f * DEG2RAD;
+
+float distance = 10.0f;
+float yaw = 45.0f * DEG2RAD;
+float pitch = 25.0f * DEG2RAD;
 
 public:
     LoadEnvirnoment();
