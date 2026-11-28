@@ -1,0 +1,11 @@
+Model Information:
+* title:	Photogrammetric Banana
+* source:	https://sketchfab.com/3d-models/photogrammetric-banana-19e3cb7960e0424a894a084985a2171d
+* author:	floorhole (https://sketchfab.com/floorhole)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Photogrammetric Banana" (https://sketchfab.com/3d-models/photogrammetric-banana-19e3cb7960e0424a894a084985a2171d) by floorhole (https://sketchfab.com/floorhole) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

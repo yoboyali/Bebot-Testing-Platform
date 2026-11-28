@@ -1,6 +1,9 @@
 
 #include "LoadEnvirnoment.h"
 
+#include <random>
+
+
 void LoadEnvirnoment::SetCameraPos()
 {
     camera = { 0 };
@@ -11,8 +14,6 @@ void LoadEnvirnoment::SetCameraPos()
     camera.fovy = 90.0f;
     camera.projection = CAMERA_PERSPECTIVE;
 }
-
-
 
 void LoadEnvirnoment::LoadModels()
 {
@@ -37,7 +38,20 @@ void LoadEnvirnoment::LoadModels()
     bebot.HeadPosition = {0.0f , 0.7f , -0.16f};
 }
 
+void LoadEnvirnoment::LoadObjects()
+{
+    for (int i = 0 ; i < Object_Paths.size() ; i++) {
+        Object obj;
+        std::cout<<"Loading Object: "<<i<<std::endl;
+        Vector3 Position = RandomNum();
+        Model model = LoadModel(Object_Paths[i]);
+        ClampModelSize(&model);
+        obj.Add(Position , model , GetMeshBoundingBox(model.meshes[0]));
+        Objects.push_back(obj);
+    }
 
+
+}
 
 void LoadEnvirnoment::Draw_Model()
 {
@@ -48,6 +62,13 @@ void LoadEnvirnoment::Draw_Model()
         DrawModel(bebot.Body, bebot.BodyPosition, 5.0f, RAYWHITE);
 
     DrawGrid(10, 1.0f);
+}
+
+void LoadEnvirnoment::Draw_ImGui_Window()
+{
+    ImGui::Text("Hello Bebot");
+    if (ImGui::Button("Spawn Object")){SpawnObject();}
+
 }
 
 void LoadEnvirnoment::UpdateCamera()
@@ -62,7 +83,7 @@ void LoadEnvirnoment::UpdateCamera()
     float wheel = GetMouseWheelMove();
     if (wheel != 0.0f) {
         distance -= wheel * zoomSpeed;
-        distance = std::clamp(distance, 2.0f, 40.0f);
+        distance = std::clamp(distance, 2.0f, 20.0f);
     }
 
     Vector3 offset = {
@@ -75,13 +96,65 @@ void LoadEnvirnoment::UpdateCamera()
     camera.position = Vector3Add(bebot.BodyPosition, offset);
 }
 
+void LoadEnvirnoment::SpawnObject()
+{
+    int Random = rand() % 9;
+    SpawnedObjects.push_back(Random);
+}
+
+void LoadEnvirnoment::DrawObjects()
+{
+    for (int i = 0 ; i < SpawnedObjects.size() ; i++) {
+        int index = SpawnedObjects[i];
+        DrawModel(Objects[index].model , Objects[index].Position , 1.0f , RAYWHITE);
+    }
+}
+
+void LoadEnvirnoment::ClampModelSize(Model *model)
+{
+    BoundingBox bounds = GetModelBoundingBox(*model);
+
+    float width  = bounds.max.x - bounds.min.x;
+    float height = bounds.max.y - bounds.min.y;
+    float depth  = bounds.max.z - bounds.min.z;
+
+    float currentMax = fmaxf(width, fmaxf(height, depth));
+
+    if (currentMax > maxSize && currentMax > 0.0f) {
+        float scaleFactor = maxSize / currentMax;
+
+        model->transform = MatrixMultiply(model->transform, MatrixScale(scaleFactor, scaleFactor, scaleFactor));
+    }
+}
+
+Vector3 LoadEnvirnoment::RandomNum()
+{
+   static std::random_device rd;
+   static std::mt19937 gen(rd());
+   static std::uniform_real_distribution<float> dist(-1.0f , 1.0f);
+
+    return {dist(gen) , dist(gen) , dist(gen)};
+
+}
+
 LoadEnvirnoment::LoadEnvirnoment()
 {
     InitWindow(width, height, "Bebot Test");
+
+    rlImGuiBeginInitImGui();
+
+    ImGuiIO& io = ImGui::GetIO();
+    io.Fonts->Clear();
+
+    ImFontConfig cfg;
+    cfg.SizePixels = 13.0f;
+    io.Fonts->AddFontDefaultVector(&cfg);
+
+    rlImGuiEndInitImGui();
+
     LoadModels();
-
+    LoadObjects();
     SetCameraPos();
-
     SetTargetFPS(120);
 }
 
@@ -89,6 +162,10 @@ LoadEnvirnoment::~LoadEnvirnoment()
 {
     UnloadModel(bebot.Head);
     UnloadModel(bebot.Body);
+    for (size_t i = 0 ; i < Objects.size() ; i++) {
+        UnloadModel(Objects[i].model);
+    }
+    rlImGuiShutdown();
     CloseWindow();
 
 }
@@ -97,15 +174,22 @@ bool LoadEnvirnoment::render()
 {
     BeginDrawing();
 
-    ClearBackground(BLACK);
+    ClearBackground(DARKGRAY);
+
+    rlImGuiBegin();
 
     BeginMode3D(camera);
+
     UpdateCamera();
-
     Draw_Model();
-
+    DrawObjects();
     EndMode3D();
-    DrawFPS(10 , 10);
+
+    DrawFPS(10, 10);
+    Draw_ImGui_Window();
+
+    rlImGuiEnd();
+
     EndDrawing();
 
     return !WindowShouldClose();

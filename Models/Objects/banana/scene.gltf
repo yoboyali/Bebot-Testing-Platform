@@ -1,0 +1,386 @@
+{
+  "accessors": [
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 3260,
+      "max": [
+        0.08167634159326553,
+        0.010278098285198212,
+        0.11963959038257599
+      ],
+      "min": [
+        -0.07949356734752655,
+        -0.022728299722075462,
+        -0.055917054414749146
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 39120,
+      "componentType": 5126,
+      "count": 3260,
+      "max": [
+        0.9965458512306213,
+        0.999971330165863,
+        0.9980340003967285
+      ],
+      "min": [
+        -0.9990983009338379,
+        -0.9995535016059875,
+        -0.9991549849510193
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 3260,
+      "max": [
+        0.999995768070221,
+        0.9986600279808044,
+        0.9992502927780151,
+        -1.0
+      ],
+      "min": [
+        -0.9984592199325562,
+        -0.9986898899078369,
+        -0.9997732639312744,
+        -1.0
+      ],
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 3260,
+      "max": [
+        0.9615554809570313,
+        0.9964770674705505
+      ],
+      "min": [
+        0.013116280548274517,
+        0.009881913661956787
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 26080,
+      "componentType": 5126,
+      "count": 3260,
+      "max": [
+        0.9615554809570313,
+        0.9964770674705505
+      ],
+      "min": [
+        0.013116280548274517,
+        0.009881913661956787
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 52160,
+      "componentType": 5126,
+      "count": 3260,
+      "max": [
+        0.9615554809570313,
+        0.9964770674705505
+      ],
+      "min": [
+        0.013116280548274517,
+        0.009881913661956787
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 78240,
+      "componentType": 5126,
+      "count": 3260,
+      "max": [
+        0.9615554809570313,
+        0.9964770674705505
+      ],
+      "min": [
+        0.013116280548274517,
+        0.009881913661956787
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 104320,
+      "componentType": 5126,
+      "count": 3260,
+      "max": [
+        0.9615554809570313,
+        0.9964770674705505
+      ],
+      "min": [
+        0.013116280548274517,
+        0.009881913661956787
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 130400,
+      "componentType": 5126,
+      "count": 3260,
+      "max": [
+        0.9615554809570313,
+        0.9964770674705505
+      ],
+      "min": [
+        0.013116280548274517,
+        0.009881913661956787
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 156480,
+      "componentType": 5126,
+      "count": 3260,
+      "max": [
+        0.9615554809570313,
+        0.9964770674705505
+      ],
+      "min": [
+        0.013116280548274517,
+        0.009881913661956787
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 182560,
+      "componentType": 5126,
+      "count": 3260,
+      "max": [
+        0.9615554809570313,
+        0.9964770674705505
+      ],
+      "min": [
+        0.013116280548274517,
+        0.009881913661956787
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 208640,
+      "componentType": 5126,
+      "count": 3260,
+      "max": [
+        0.9615554809570313,
+        0.9964770674705505
+      ],
+      "min": [
+        0.013116280548274517,
+        0.009881913661956787
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "componentType": 5125,
+      "count": 16329,
+      "type": "SCALAR"
+    }
+  ],
+  "asset": {
+    "extras": {
+      "author": "floorhole (https://sketchfab.com/floorhole)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/photogrammetric-banana-19e3cb7960e0424a894a084985a2171d",
+      "title": "Photogrammetric Banana"
+    },
+    "generator": "Sketchfab-14.32.1",
+    "version": "2.0"
+  },
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteLength": 65316,
+      "name": "floatBufferViews",
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 234720,
+      "byteOffset": 65316,
+      "byteStride": 8,
+      "name": "floatBufferViews",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 78240,
+      "byteOffset": 300036,
+      "byteStride": 12,
+      "name": "floatBufferViews",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 52160,
+      "byteOffset": 378276,
+      "byteStride": 16,
+      "name": "floatBufferViews",
+      "target": 34962
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 430436,
+      "uri": "scene.bin"
+    }
+  ],
+  "images": [
+    {
+      "uri": "textures/meshes0__0_baseColor.jpeg"
+    },
+    {
+      "uri": "textures/meshes0__0_normal.png"
+    }
+  ],
+  "materials": [
+    {
+      "doubleSided": true,
+      "name": "meshes0__0",
+      "normalTexture": {
+        "index": 1
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.6
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "meshes[0]__0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 0,
+            "TANGENT": 2,
+            "TEXCOORD_0": 3,
+            "TEXCOORD_1": 4,
+            "TEXCOORD_2": 5,
+            "TEXCOORD_3": 6,
+            "TEXCOORD_4": 7,
+            "TEXCOORD_5": 8,
+            "TEXCOORD_6": 9,
+            "TEXCOORD_7": 10,
+            "TEXCOORD_8": 11
+          },
+          "indices": 12,
+          "material": 0,
+          "mode": 4
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "children": [
+        1
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.220446049250313e-16,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        2.220446049250313e-16,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "name": "Sketchfab_model"
+    },
+    {
+      "children": [
+        2
+      ],
+      "matrix": [
+        0.009999999776482582,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.009999999776482582,
+        0.0,
+        0.0,
+        -0.009999999776482582,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "name": "bananafbx.fbx"
+    },
+    {
+      "children": [
+        3
+      ],
+      "name": "RootNode"
+    },
+    {
+      "children": [
+        4
+      ],
+      "name": "meshes[0]"
+    },
+    {
+      "mesh": 0,
+      "name": "meshes[0]__0"
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "scene": 0,
+  "scenes": [
+    {
+      "name": "Sketchfab_Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    }
+  ]
+}

@@ -9,7 +9,6 @@ int main()
     while (WindowState) {
         WindowState = GUI.render();
     }
-    std::cout << "Hello, World!" << std::endl;
     return 0;
 }
 

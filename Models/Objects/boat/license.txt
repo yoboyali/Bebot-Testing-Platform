@@ -1,0 +1,11 @@
+Model Information:
+* title:	[3/4] Basic boat model for low-poly game
+* source:	https://sketchfab.com/3d-models/34-basic-boat-model-for-low-poly-game-09db6473c961476e96b500a4c502b064
+* author:	MCStudios (https://sketchfab.com/mcstudios)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "[3/4] Basic boat model for low-poly game" (https://sketchfab.com/3d-models/34-basic-boat-model-for-low-poly-game-09db6473c961476e96b500a4c502b064) by MCStudios (https://sketchfab.com/mcstudios) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
