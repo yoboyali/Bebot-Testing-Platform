@@ -1,8 +1,5 @@
-
 #include "LoadEnvirnoment.h"
-
 #include <random>
-
 
 void LoadEnvirnoment::SetCameraPos()
 {
@@ -43,14 +40,12 @@ void LoadEnvirnoment::LoadObjects()
     for (int i = 0 ; i < Object_Paths.size() ; i++) {
         Object obj;
         std::cout<<"Loading Object: "<<i<<std::endl;
-        Vector3 Position = RandomNum();
+        Vector3 Position = {0.5f , 0.0f , 2.0f};
         Model model = LoadModel(Object_Paths[i]);
         ClampModelSize(&model);
         obj.Add(Position , model , GetMeshBoundingBox(model.meshes[0]));
         Objects.push_back(obj);
     }
-
-
 }
 
 void LoadEnvirnoment::Draw_Model()
@@ -66,9 +61,8 @@ void LoadEnvirnoment::Draw_Model()
 
 void LoadEnvirnoment::Draw_ImGui_Window()
 {
-    ImGui::Text("Hello Bebot");
+    ImGui::Text("Hello Bebot\n");
     if (ImGui::Button("Spawn Object")){SpawnObject();}
-
 }
 
 void LoadEnvirnoment::UpdateCamera()
@@ -98,16 +92,21 @@ void LoadEnvirnoment::UpdateCamera()
 
 void LoadEnvirnoment::SpawnObject()
 {
-    int Random = rand() % 9;
-    SpawnedObjects.push_back(Random);
+    int random = rand() % 7;
+
+    while (random == ObjectNum) {
+        random = rand() % 7;
+    }
+    ObjectNum = random;
+    rotation = rand() % 360;
+
 }
 
 void LoadEnvirnoment::DrawObjects()
 {
-    for (int i = 0 ; i < SpawnedObjects.size() ; i++) {
-        int index = SpawnedObjects[i];
-        DrawModel(Objects[index].model , Objects[index].Position , 1.0f , RAYWHITE);
-    }
+        int index = ObjectNum;
+        DrawModelEx(Objects[index].model, Objects[index].Position ,(Vector3){ 0.5f, 1.0f, 0.0f } , rotation , {1.0f , 1.0f , 1.0f} , RAYWHITE);
+
 }
 
 void LoadEnvirnoment::ClampModelSize(Model *model)
@@ -121,20 +120,10 @@ void LoadEnvirnoment::ClampModelSize(Model *model)
     float currentMax = fmaxf(width, fmaxf(height, depth));
 
     if (currentMax > maxSize && currentMax > 0.0f) {
-        float scaleFactor = maxSize / currentMax;
+        float scaleFactor = (maxSize / currentMax) * 0.5;
 
         model->transform = MatrixMultiply(model->transform, MatrixScale(scaleFactor, scaleFactor, scaleFactor));
     }
-}
-
-Vector3 LoadEnvirnoment::RandomNum()
-{
-   static std::random_device rd;
-   static std::mt19937 gen(rd());
-   static std::uniform_real_distribution<float> dist(-1.0f , 1.0f);
-
-    return {dist(gen) , dist(gen) , dist(gen)};
-
 }
 
 LoadEnvirnoment::LoadEnvirnoment()

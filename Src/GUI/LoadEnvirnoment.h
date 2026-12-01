@@ -48,6 +48,7 @@ const int width = 1920;
 
         }
     };
+
 std::vector<Object> Objects;
 Camera3D camera = {0.0};
 Bebot bebot;
@@ -61,8 +62,6 @@ void UpdateCamera();
 void SpawnObject();
 void DrawObjects();
 void ClampModelSize(Model *model);
-Vector3 RandomNum();
-std::vector<int> SpawnedObjects;
 
 const float rotateSpeed = 0.005f;
 const float zoomSpeed = 1.0f;
@@ -73,10 +72,11 @@ float distance = 10.0f;
 float yaw = 45.0f * DEG2RAD;
 float pitch = 25.0f * DEG2RAD;
 
+int ObjectNum = 0;
+int rotation = 0;
+
 static inline const std::vector<char *>  Object_Paths = {
-    "/Users/alihamdy/Bebot Testing Platform/Models/Objects/tie/CRAVATE.obj",
     "/Users/alihamdy/Bebot Testing Platform/Models/Objects/book/livreJava.obj",
-    "/Users/alihamdy/Bebot Testing Platform/Models/Objects/banana/scene.gltf",
     "/Users/alihamdy/Bebot Testing Platform/Models/Objects/boat/scene.gltf",
     "/Users/alihamdy/Bebot Testing Platform/Models/Objects/clock/scene.gltf",
     "/Users/alihamdy/Bebot Testing Platform/Models/Objects/cup/Cup.obj",
