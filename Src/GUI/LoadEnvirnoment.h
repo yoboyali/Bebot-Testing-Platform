@@ -12,6 +12,7 @@
 #include "rlImGui.h"
 #include <vector>
 #include <iostream>
+#include "GuiWindow.h"
 
 
 
@@ -52,6 +53,7 @@ const int width = 1920;
 std::vector<Object> Objects;
 Camera3D camera = {0.0};
 Bebot bebot;
+GuiWindow ImguiWindow;
 
 void SetCameraPos();
 void LoadModels();

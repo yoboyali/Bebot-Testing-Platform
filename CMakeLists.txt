@@ -40,6 +40,8 @@ add_executable(Bebot_Testing_Platform
         Src/main.cpp
         Src/GUI/LoadEnvirnoment.cpp
         Src/GUI/LoadEnvirnoment.h
+        Src/GUI/GuiWindow.cpp
+        Src/GUI/GuiWindow.h
 )
 
 target_link_libraries(Bebot_Testing_Platform PRIVATE

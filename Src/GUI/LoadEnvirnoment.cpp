@@ -40,7 +40,7 @@ void LoadEnvirnoment::LoadObjects()
     for (int i = 0 ; i < Object_Paths.size() ; i++) {
         Object obj;
         std::cout<<"Loading Object: "<<i<<std::endl;
-        Vector3 Position = {0.5f , 0.0f , 2.0f};
+        Vector3 Position = {0.5f , 0.5f , 2.0f};
         Model model = LoadModel(Object_Paths[i]);
         ClampModelSize(&model);
         obj.Add(Position , model , GetMeshBoundingBox(model.meshes[0]));
@@ -61,8 +61,7 @@ void LoadEnvirnoment::Draw_Model()
 
 void LoadEnvirnoment::Draw_ImGui_Window()
 {
-    ImGui::Text("Hello Bebot\n");
-    if (ImGui::Button("Spawn Object")){SpawnObject();}
+    ImguiWindow.CreateImGuiWindow();
 }
 
 void LoadEnvirnoment::UpdateCamera()
