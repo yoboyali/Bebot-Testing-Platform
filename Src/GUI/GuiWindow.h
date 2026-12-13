@@ -9,15 +9,18 @@
 #include "rlImGui.h"
 #include <vector>
 #include <string>
+#include "../Docker//DockerManager.h"
+
 class GuiWindow {
 
-    int RamLimit = 2;
-    int CoreLimit = 2;
+
     bool ContainerRunning = false;
     struct ChatMessage { bool fromUser; std::string text; };
 
     std::vector<ChatMessage> history;
     void ApplyStyle();
+
+    DockerManager Docker;
 public:
     void CreateImGuiWindow();
 

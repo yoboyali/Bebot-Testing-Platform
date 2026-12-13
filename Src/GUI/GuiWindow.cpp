@@ -32,12 +32,12 @@ void GuiWindow::CreateImGuiWindow()
     if (ImGui::BeginTabItem("Docker")) {
         ImGui::SeparatorText("Resources");
         ImGui::BeginDisabled(ContainerRunning);
-        ImGui::SliderInt("RAM Limit", &RamLimit, 1, 6, "%d GB");
-        ImGui::SliderInt("Core Limit", &CoreLimit, 1, 6, "%d cores");
+        ImGui::SliderInt("RAM Limit", &Docker.RamLimit, 1, 6, "%d GB");
+        ImGui::SliderInt("Core Limit", &Docker.CoreLimit, 1, 6, "%d cores");
         ImGui::EndDisabled();
 
         ImGui::SeparatorText("Actions");
-        ImGui::Button("Build Image");
+        if (ImGui::Button("Build Image" )) {Docker.PerformAction(Docker.Build);}
         ImGui::SameLine();
 
         const bool running = ContainerRunning;   // stays fixed even if clicked

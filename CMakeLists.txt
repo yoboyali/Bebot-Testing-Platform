@@ -7,6 +7,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(raylib REQUIRED)
+find_package(CURL REQUIRED)
 
 set(IMGUI_DIR ${CMAKE_CURRENT_SOURCE_DIR}/Libraries/imgui)
 
@@ -36,16 +37,21 @@ target_link_libraries(rlimgui PUBLIC
         raylib
 )
 
+
+
 add_executable(Bebot_Testing_Platform
         Src/main.cpp
         Src/GUI/LoadEnvirnoment.cpp
         Src/GUI/LoadEnvirnoment.h
         Src/GUI/GuiWindow.cpp
         Src/GUI/GuiWindow.h
+        Src/Docker/DockerManager.cpp
+        Src/Docker/DockerManager.h
 )
 
 target_link_libraries(Bebot_Testing_Platform PRIVATE
         raylib
         imgui
         rlimgui
+        CURL::libcurl
 )
