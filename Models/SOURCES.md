@@ -42,8 +42,6 @@ Licence texts: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (no
 
 ## Required credit (CC BY 4.0)
 
-Keep these lines with the files if you share or publish them.
-
 - Smartphone by Polyfork (https://polyfork.dev/asset/smartphone-5f05e5), CC BY 4.0
 - Wall Clock by Polyfork (https://polyfork.dev/asset/wall-clock-05f8ff), CC BY 4.0
 - Beach Ball by Polyfork (https://polyfork.dev/asset/beach-ball-4b2a9b), CC BY 4.0
