@@ -16,19 +16,22 @@
 class GuiWindow {
 
     struct ChatMessage { bool fromUser; std::string text; };
+
     bool ContainerRunning = false;
+
     std::vector<ChatMessage> history;
     std::vector<ChatMessage> log;
+
     DockerManager Docker;
 
-    void ApplyStyle();
-    void DrawDockerTab();
 
+    void EnvironmentsTab(EnvSettings& env);
+    void ContainerTab();
+    void ApplyStyle();
+    void StatsTab();
 
 public:
     void CreateImGuiWindow(EnvSettings& env);
-
-
 };
 
 

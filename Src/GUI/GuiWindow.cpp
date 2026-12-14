@@ -13,20 +13,39 @@ void GuiWindow::ApplyStyle()
     style.ItemSpacing = ImVec2(8, 8);
 }
 
-void GuiWindow::DrawDockerTab()
+void GuiWindow::EnvironmentsTab(EnvSettings& env)
+{
+    if (ImGui::BeginTabItem("Environment")) {
+        ImGui::SeparatorText("Background");
+        ImGui::SetNextItemWidth(200.0f);
+        ImGui::ColorPicker3("##Background", env.background,
+            ImGuiColorEditFlags_PickerHueWheel | ImGuiColorEditFlags_NoSidePreview | ImGuiColorEditFlags_NoInputs);
+
+        ImGui::SeparatorText("Objects");
+        if (ImGui::Button("Spawn Object")) env.spawnRequested = true;
+
+        const char* labels[] = { "Rotate X", "Rotate Y", "Rotate Z" };
+        for (int i = 0; i < 3; ++i)
+            ImGui::SliderFloat(labels[i], &env.rotation[i], 0.0f, 360.0f, "%.0f deg");
+        ImGui::SliderFloat("Object Size", &env.objectSize, 0.2f, 3.0f, "%.2fx");
+
+        ImGui::SeparatorText("Bebot");
+        ImGui::SliderFloat("Bebot Size", &env.bebotSize, 1.0f, 10.0f, "%.1f");
+
+        ImGui::EndTabItem();
+    }
+}
+
+void GuiWindow::ContainerTab()
 {
     static char textBuffer[256] = "";
     static bool scrollToBottom = false;
     static bool refocus = false;
     const ImVec4 green(0.15f, 0.55f, 0.25f, 1.0f);
     const ImVec4 red(0.70f, 0.20f, 0.20f, 1.0f);
-    const ImVec4 yellow(0.9f , 0.81f , 0.2f , 1.0f);
 
-    log.push_back({false , "hi"});
 
-    if (!ImGui::BeginTabBar("My Tab Bar")) return;
-
-    if (ImGui::BeginTabItem("Container")) {
+        if (ImGui::BeginTabItem("Container")) {
         ImGui::SeparatorText("Resources");
         ImGui::BeginDisabled(ContainerRunning);
         ImGui::SliderInt("RAM Limit", &Docker.RamLimit, 1, 6, "%d GB");
@@ -88,58 +107,59 @@ void GuiWindow::DrawDockerTab()
         }
         ImGui::EndTabItem();
     }
+}
+
+void GuiWindow::StatsTab()
+{
+
+    constexpr int SAMPLES = 60;
+    static float usage[2][SAMPLES] = {};
+    static int offset = 0;
+    static double nextSample = 0.0;
+    const ImVec4 yellow(0.9f , 0.81f , 0.2f , 1.0f);
+
+    //if (ContainerRunning)Docker.PerformAction(Docker.stats);
+
     if (ImGui::BeginTabItem("Stats")) {
+        const char* names[] = { "CPU", "RAM" };
+        const float limits[] = { 100.0f * 6, 100.0f };
+
+        for (int i = 0; i < 2; ++i) {
+            char latest[16];
+            std::snprintf(latest, sizeof(latest), "%.1f%%", usage[i][(offset + SAMPLES - 1) % SAMPLES]);
+            ImGui::Text("%s", names[i]);
+            ImGui::PushID(i);
+            ImGui::PlotLines("##usage", usage[i], SAMPLES, offset, latest, 0.0f, limits[i], ImVec2(-1.0f, 60.0f));
+            ImGui::PopID();
+        }
 
         ImGui::SeparatorText("Log");
-        const float footer = ImGui::GetFrameHeightWithSpacing();
-        if (ImGui::BeginChild("History", ImVec2(0, -footer), ImGuiChildFlags_Borders)) {
-            for (const ChatMessage& msg : log) {
-                ImGui::PushStyleColor(ImGuiCol_Text, yellow);
+        constexpr size_t MAX_LOG = 200;
+        if (log.size() > MAX_LOG) log.erase(log.begin(), log.end() - MAX_LOG);
+
+        if (ImGui::BeginChild("LogView", ImVec2(0, 0), ImGuiChildFlags_Borders)) {
+            ImGui::PushStyleColor(ImGuiCol_Text, yellow);
+            for (const ChatMessage& msg : log)
                 ImGui::TextWrapped("%s", msg.text.c_str());
-                ImGui::PopStyleColor();
-                log.pop_back();
-            }
-            if (scrollToBottom || ImGui::GetScrollY() >= ImGui::GetScrollMaxY())
+            ImGui::PopStyleColor();
+
+            // follow new entries only if already at the bottom
+            if (ImGui::GetScrollY() >= ImGui::GetScrollMaxY())
                 ImGui::SetScrollHereY(1.0f);
-            scrollToBottom = false;
         }
         ImGui::EndChild();
         ImGui::EndTabItem();
     }
-    ImGui::EndTabBar();
-
 }
 
 void GuiWindow::CreateImGuiWindow(EnvSettings& env)
 {
-    static float bg[4] = {0.0 , 0.0 , 0.0 , 1.0};
     if (!ImGui::BeginTabBar("")) return;
 
-    if (ImGui::BeginTabItem("Environment")) {
-        ImGui::SeparatorText("Background");
-        ImGui::SetNextItemWidth(200.0f);
-        ImGui::ColorPicker3("##Background", env.background,
-            ImGuiColorEditFlags_PickerHueWheel | ImGuiColorEditFlags_NoSidePreview | ImGuiColorEditFlags_NoInputs);
+        EnvironmentsTab(env);
+        ContainerTab();
+        StatsTab();
 
-        ImGui::SeparatorText("Objects");
-        if (ImGui::Button("Spawn Object")) env.spawnRequested = true;
-
-        const char* labels[] = { "Rotate X", "Rotate Y", "Rotate Z" };
-        for (int i = 0; i < 3; ++i)
-            ImGui::SliderFloat(labels[i], &env.rotation[i], 0.0f, 360.0f, "%.0f deg");
-        ImGui::SliderFloat("Object Size", &env.objectSize, 0.2f, 3.0f, "%.2fx");
-
-        ImGui::SeparatorText("Bebot");
-        ImGui::SliderFloat("Bebot Size", &env.bebotSize, 1.0f, 10.0f, "%.1f");
-
-        ImGui::EndTabItem();
-    }
-
-    if (ImGui::BeginTabItem("Docker")) {
-        DrawDockerTab();
-        ImGui::EndTabItem();
-
-    }
     ImGui::EndTabBar();
 }
 
