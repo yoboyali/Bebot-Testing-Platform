@@ -38,7 +38,6 @@ void LoadEnvirnoment::LoadObjects()
 {
     for (int i = 0 ; i < Object_Paths.size() ; i++) {
         Object obj;
-        std::cout<<"Loading Object: "<<i<<std::endl;
         Vector3 Position = {0.5f , 0.5f , 2.0f};
         Model model = LoadModel(Object_Paths[i]);
         ClampModelSize(&model);
@@ -49,7 +48,6 @@ void LoadEnvirnoment::LoadObjects()
 
 void LoadEnvirnoment::Draw_Model()
 {
-    // HeadPosition was tuned at size 5, so scale the head's offset with the size
     const Vector3 offset = Vector3Subtract(bebot.HeadPosition, bebot.BodyPosition);
     const Vector3 head = Vector3Add(bebot.BodyPosition, Vector3Scale(offset, env.bebotSize / 5.0f));
 

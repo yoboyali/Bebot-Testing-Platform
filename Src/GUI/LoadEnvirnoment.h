@@ -82,15 +82,37 @@ EnvSettings env;
 int ObjectNum = 0;
 int rotation = 0;
 
-static inline const std::vector<char *>  Object_Paths = {
-    "../Models/Objects/book/livreJava.obj",
-    "../Models/Objects/boat/scene.gltf",
-    "../Models/Objects/clock/scene.gltf",
-    "../Models/Objects/cup/Cup.obj",
-    "../Models/Objects/spoon/scene.gltf",
-    "../Models/Objects/airplane/CRJ-900.obj",
-    "../Models/Objects/ball/Ball.obj",
 
+static inline const std::vector<const char*> Object_Paths = {
+    "../Models/Objects/apple/apple.obj",
+    "../Models/Objects/potted plant/potted plant.obj",
+    "../Models/Objects/fork/fork.obj",
+    "../Models/Objects/sandwich/sandwich.obj",
+    "../Models/Objects/cup/cup.obj",
+    "../Models/Objects/donut/donut.obj",
+    "../Models/Objects/sports ball/sports ball.glb",
+    "../Models/Objects/vase/vase.obj",
+    "../Models/Objects/mouse/mouse.obj",
+    "../Models/Objects/bowl/bowl.obj",
+    "../Models/Objects/wine glass/wine glass.obj",
+    "../Models/Objects/book/book.gltf",
+    "../Models/Objects/suitcase/suitcase.glb",
+    "../Models/Objects/umbrella/umbrella.glb",
+    "../Models/Objects/broccoli/broccoli.obj",
+    "../Models/Objects/spoon/spoon.obj",
+    "../Models/Objects/banana/banana.obj",
+    "../Models/Objects/backpack/backpack.obj",
+    "../Models/Objects/laptop/laptop.obj",
+    "../Models/Objects/pizza/pizza.obj",
+    "../Models/Objects/hot dog/hot dog.obj",
+    "../Models/Objects/bottle/bottle.obj",
+    "../Models/Objects/keyboard/keyboard.obj",
+    "../Models/Objects/cake/cake.obj",
+    "../Models/Objects/clock/clock.glb",
+    "../Models/Objects/orange/orange.obj",
+    "../Models/Objects/cell phone/cell phone.glb",
+    "../Models/Objects/carrot/carrot.obj",
+    "../Models/Objects/knife/knife.obj"
 };
 
 public:

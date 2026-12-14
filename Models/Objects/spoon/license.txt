@@ -1,11 +1,23 @@
-Model Information:
-* title:	Spoon
-* source:	https://sketchfab.com/3d-models/spoon-9e21771ced474b19a1420484c23ec0a5
-* author:	Mei (https://sketchfab.com/410972008)
+	
 
-Model License:
-* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
-* requirements:	Author must be credited. Commercial use is allowed.
+	Food Kit (1.2)
 
-If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
-This work is based on "Spoon" (https://sketchfab.com/3d-models/spoon-9e21771ced474b19a1420484c23ec0a5) by Mei (https://sketchfab.com/410972008) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+	Created/distributed by Kenney (www.kenney.nl)
+	Creation date: 04-03-2020 23:25
+
+			------------------------------
+
+	License: (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	This content is free to use in personal, educational and commercial projects.
+	Support us by crediting Kenney or www.kenney.nl (this is not mandatory)
+
+			------------------------------
+
+	Donate:   http://support.kenney.nl
+	Request:  http://request.kenney.nl
+	Patreon:  http://patreon.com/kenney/
+
+	Follow on Twitter for updates:
+	http://twitter.com/KenneyNL
