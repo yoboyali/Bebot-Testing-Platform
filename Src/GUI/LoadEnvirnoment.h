@@ -14,6 +14,7 @@
 #include <iostream>
 #include "GuiWindow.h"
 #include <random>
+#include <rlgl.h>
 
 
 
@@ -75,6 +76,8 @@ const float maxSize = 2.5;
 float distance = 10.0f;
 float yaw = 45.0f * DEG2RAD;
 float pitch = 25.0f * DEG2RAD;
+
+EnvSettings env;
 
 int ObjectNum = 0;
 int rotation = 0;

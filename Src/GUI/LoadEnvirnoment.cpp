@@ -49,23 +49,25 @@ void LoadEnvirnoment::LoadObjects()
 
 void LoadEnvirnoment::Draw_Model()
 {
-    if (bebot.Head.meshCount > 0)
-        DrawModel(bebot.Head, bebot.HeadPosition, 5.0f, RAYWHITE);
+    // HeadPosition was tuned at size 5, so scale the head's offset with the size
+    const Vector3 offset = Vector3Subtract(bebot.HeadPosition, bebot.BodyPosition);
+    const Vector3 head = Vector3Add(bebot.BodyPosition, Vector3Scale(offset, env.bebotSize / 5.0f));
 
-    if (bebot.Body.meshCount > 0)
-        DrawModel(bebot.Body, bebot.BodyPosition, 5.0f, RAYWHITE);
+    if (bebot.Head.meshCount > 0) DrawModel(bebot.Head, head, env.bebotSize, RAYWHITE);
+    if (bebot.Body.meshCount > 0) DrawModel(bebot.Body, bebot.BodyPosition, env.bebotSize, RAYWHITE);
 
     DrawGrid(10, 1.0f);
 }
 
 void LoadEnvirnoment::Draw_ImGui_Window()
 {
-    ImguiWindow.CreateImGuiWindow();
+    ImguiWindow.CreateImGuiWindow(env);
 }
 
 void LoadEnvirnoment::UpdateCamera()
 {
-    if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+    const bool overGui = ImGui::GetIO().WantCaptureMouse;
+    if (!overGui && IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
         Vector2 delta = GetMouseDelta();
         yaw   -= delta.x * rotateSpeed;
         pitch += delta.y * rotateSpeed;
@@ -73,7 +75,7 @@ void LoadEnvirnoment::UpdateCamera()
     }
 
     float wheel = GetMouseWheelMove();
-    if (wheel != 0.0f) {
+    if (!overGui && wheel != 0.0f) {
         distance -= wheel * zoomSpeed;
         distance = std::clamp(distance, 2.0f, 20.0f);
     }
@@ -90,21 +92,30 @@ void LoadEnvirnoment::UpdateCamera()
 
 void LoadEnvirnoment::SpawnObject()
 {
-    int random = rand() % 7;
+    const int count = static_cast<int>(Objects.size());
+    if (count == 0) return;
 
-    while (random == ObjectNum) {
-        random = rand() % 7;
-    }
-    ObjectNum = random;
-    rotation = rand() % 360;
+    int next = ObjectNum;
+    while (count > 1 && next == ObjectNum) next = GetRandomValue(0, count - 1);
+    ObjectNum = next;
 
+    env.rotation[0] = env.rotation[2] = 0.0f;
+    env.rotation[1] = static_cast<float>(GetRandomValue(0, 359));
 }
 
 void LoadEnvirnoment::DrawObjects()
 {
-        int index = ObjectNum;
-        DrawModelEx(Objects[index].model, Objects[index].Position ,(Vector3){ 0.5f, 1.0f, 0.0f } , rotation , {1.0f , 1.0f , 1.0f} , RAYWHITE);
+    if (ObjectNum < 0 || ObjectNum >= static_cast<int>(Objects.size())) return;
 
+    const Object& obj = Objects[ObjectNum];
+    const Vector3 axes[] = { {1, 0, 0}, {0, 1, 0}, {0, 0, 1} };
+
+    rlPushMatrix();
+    rlTranslatef(obj.Position.x, obj.Position.y, obj.Position.z);
+    for (int i = 0; i < 3; ++i)
+        rlRotatef(env.rotation[i], axes[i].x, axes[i].y, axes[i].z);
+    DrawModel(obj.model, { 0, 0, 0 }, env.objectSize, RAYWHITE);
+    rlPopMatrix();
 }
 
 void LoadEnvirnoment::ClampModelSize(Model *model)
@@ -161,8 +172,8 @@ bool LoadEnvirnoment::render()
 {
     BeginDrawing();
 
-    ClearBackground(DARKGRAY);
-
+    if (env.spawnRequested) { SpawnObject(); env.spawnRequested = false; }
+    ClearBackground(ColorFromNormalized({ env.background[0], env.background[1], env.background[2], 1.0f }));
     rlImGuiBegin();
 
     BeginMode3D(camera);

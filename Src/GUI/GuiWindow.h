@@ -9,20 +9,24 @@
 #include "rlImGui.h"
 #include <vector>
 #include <string>
+
+#include "EnvSettings.h"
 #include "../Docker/DockerManager.h"
 
 class GuiWindow {
 
-
-    bool ContainerRunning = false;
     struct ChatMessage { bool fromUser; std::string text; };
-
+    bool ContainerRunning = false;
     std::vector<ChatMessage> history;
-    void ApplyStyle();
-
+    std::vector<ChatMessage> log;
     DockerManager Docker;
+
+    void ApplyStyle();
+    void DrawDockerTab();
+
+
 public:
-    void CreateImGuiWindow();
+    void CreateImGuiWindow(EnvSettings& env);
 
 
 };
