@@ -8,7 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(raylib REQUIRED)
 find_package(CURL REQUIRED)
-
+find_package(nlohmann_json CONFIG REQUIRED)
 set(IMGUI_DIR ${CMAKE_CURRENT_SOURCE_DIR}/Libraries/imgui)
 
 add_library(imgui STATIC
@@ -54,4 +54,5 @@ target_link_libraries(Bebot_Testing_Platform PRIVATE
         imgui
         rlimgui
         CURL::libcurl
+        nlohmann_json::nlohmann_json
 )

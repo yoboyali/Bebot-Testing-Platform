@@ -1,5 +1,4 @@
 #include "LoadEnvirnoment.h"
-#include <random>
 
 void LoadEnvirnoment::SetCameraPos()
 {
@@ -17,12 +16,12 @@ void LoadEnvirnoment::LoadModels()
     TraceLog(LOG_INFO, "Loading Bebot Body...");
 
     bebot.Body = LoadModel(
-        "/Users/alihamdy/Bebot Testing Platform/Models/Bebot/Body.obj"
+        "../Models/Bebot/Body.obj"
     );
 
 
     bebot.Head = LoadModel(
-        "/Users/alihamdy/Bebot Testing Platform/Models/Bebot/Head.obj"
+        "../Models/Bebot/Head.obj"
     );
 
     if (bebot.Body.meshCount > 0)

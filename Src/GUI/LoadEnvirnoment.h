@@ -13,6 +13,8 @@
 #include <vector>
 #include <iostream>
 #include "GuiWindow.h"
+#include <random>
+
 
 
 
@@ -78,13 +80,13 @@ int ObjectNum = 0;
 int rotation = 0;
 
 static inline const std::vector<char *>  Object_Paths = {
-    "/Users/alihamdy/Bebot Testing Platform/Models/Objects/book/livreJava.obj",
-    "/Users/alihamdy/Bebot Testing Platform/Models/Objects/boat/scene.gltf",
-    "/Users/alihamdy/Bebot Testing Platform/Models/Objects/clock/scene.gltf",
-    "/Users/alihamdy/Bebot Testing Platform/Models/Objects/cup/Cup.obj",
-    "/Users/alihamdy/Bebot Testing Platform/Models/Objects/spoon/scene.gltf",
-    "/Users/alihamdy/Bebot Testing Platform/Models/Objects/airplane/CRJ-900.obj",
-    "/Users/alihamdy/Bebot Testing Platform/Models/Objects/ball/Ball.obj",
+    "../Models/Objects/book/livreJava.obj",
+    "../Models/Objects/boat/scene.gltf",
+    "../Models/Objects/clock/scene.gltf",
+    "../Models/Objects/cup/Cup.obj",
+    "../Models/Objects/spoon/scene.gltf",
+    "../Models/Objects/airplane/CRJ-900.obj",
+    "../Models/Objects/ball/Ball.obj",
 
 };
 
